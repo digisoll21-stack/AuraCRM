@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraCRM - Visual Outreach Strategy & B2B CRM</title>
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f4ff',
+              100: '#e0e9fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Responsive Light Glassmorphism System */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, rgba(224, 231, 255, 0.75) 0%, rgba(243, 232, 255, 0.75) 40.2%, rgba(238, 242, 255, 0.95) 90%);
+      background-attachment: fixed;
+      color: #1e293b;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Ambient background blur blobs */
+    .bg-blob-1 {
+      position: fixed;
+      top: -10%;
+      right: -5%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.15) 70%, transparent 100%);
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-blob-2 {
+      position: fixed;
+      bottom: -10%;
+      left: 10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(99, 102, 241, 0.1) 70%, transparent 100%);
+      filter: blur(100px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Glass Panels & Sticky Header System */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 20px 0 rgba(31, 38, 135, 0.05);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease-in-out;
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 24px -4px rgba(99, 102, 241, 0.12);
+      border-color: rgba(165, 180, 252, 0.7);
+    }
+
+    .glass-sidebar {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(203, 213, 225, 0.7);
+      transition: all 0.2s ease;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.98);
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .glass-btn-primary {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: white;
+      box-shadow: 0 4px 12px 0 rgba(79, 70, 229, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .glass-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px 0 rgba(79, 70, 229, 0.4);
+      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    }
+
+    /* Infinite Pan/Zoom Canvas background */
+    .canvas-bg {
+      background-size: 24px 24px;
+      background-image: radial-gradient(circle, rgba(99, 102, 241, 0.18) 1px, transparent 1px);
+    }
+
+    /* Collapsible Side Panel Animation */
+    .collapsible-panel {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .panel-collapsed {
+      width: 0px !important;
+      min-width: 0px !important;
+      opacity: 0;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(241, 245, 249, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.5);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.7);
+    }
+
+    .canvas-node {
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .canvas-node:active {
+      cursor: grabbing;
+    }
+
+    .nav-tooltip {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .nav-item:hover .nav-tooltip {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    #connector-svg {
+      pointer-events: none;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    .active-glow {
+      animation: pulse-glow 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="relative overflow-hidden antialiased">
+  <!-- Background Glow Blobs -->
+  <div class="bg-blob-1"></div>
+  <div class="bg-blob-2"></div>
+
+  <!-- App Main Wrapper -->
+  <div class="flex h-screen w-screen overflow-hidden relative z-10">
+    
+    <!-- LEFT SIDE NAVIGATION (Icon-Based Compact Glass Sidebar) -->
+    <aside class="glass-sidebar w-16 md:w-20 flex flex-col items-center py-4 justify-between flex-shrink-0 z-30">
+      <div class="flex flex-col items-center gap-6 w-full">
+        <!-- Logo -->
+        <div class="w-10 h-10 md:w-12 md:h-12 rounded-2xl glass-btn-primary flex items-center justify-center font-display font-extrabold text-xl shadow-lg cursor-pointer transform hover:scale-105 transition-transform" onclick="navigateTo('dashboard')">
+          <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+        </div>
+
+        <!-- Navigation Icons -->
+        <nav class="flex flex-col items-center gap-3 w-full px-2">
+          <!-- Dashboard -->
+          <div class="nav-item relative w-full flex justify-center">
+            <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="nav-btn w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/80 transition-all">
+              <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            </button>
+            <span class="nav-tooltip absolute left-14 md:left-16 top-2 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md shadow-lg whitespace-nowrap z-50">Dashboard</span>
+          </div>
+
+          <!-- Companies -->
+          <div class="nav-item relative w-full flex justify-center">
+            <button onclick="navigateTo('companies')" id="nav-companies" class="nav-btn w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/80 transition-all">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </button>
+            <span class="nav-tooltip absolute left-14 md:left-16 top-2 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md shadow-lg whitespace-nowrap z-50">Companies</span>
+          </div>
+
+          <!-- Stakeholders -->
+          <div class="nav-item relative w-full flex justify-center">
+            <button onclick="navigateTo('stakeholders')" id="nav-stakeholders" class="nav-btn w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/80 transition-all">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </button>
+            <span class="nav-tooltip absolute left-14 md:left-16 top-2 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md shadow-lg whitespace-nowrap z-50">Stakeholders</span>
+          </div>
+
+          <!-- Visual Canvas -->
+          <div class="nav-item relative w-full flex justify-center">
+            <button onclick="navigateTo('canvas')" id="nav-canvas" class="nav-btn w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/80 transition-all">
+              <i data-lucide="workflow" class="w-5 h-5"></i>
+            </button>
+            <span class="nav-tooltip absolute left-14 md:left-16 top-2 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md shadow-lg whitespace-nowrap z-50">Visual Canvas</span>
+          </div>
+
+          <!-- Outreach Templates -->
+          <div class="nav-item relative w-full flex justify-center">
+            <button onclick="navigateTo('templates')" id="nav-templates" class="nav-btn w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/80 transition-all">
+              <i data-lucide="mail-check" class="w-5 h-5"></i>
+            </button>
+            <span class="nav-tooltip absolute left-14 md:left-16 top-2 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md shadow-lg whitespace-nowrap z-50">Outreach Templates</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- User Avatar -->
+      <div class="flex flex-col items-center gap-4">
+        <div class="w-9 h-9 md:w-10 md:h-10 rounded-full border-2 border-indigo-200 p-0.5 shadow-sm bg-white cursor-pointer hover:border-indigo-500 transition-colors">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Avatar" class="w-full h-full rounded-full object-cover">
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT -->
+    <main class="flex-1 flex flex-col overflow-hidden relative">
+
+      <!-- STICKY TOP HEADER -->
+      <header class="h-14 md:h-16 px-4 md:px-8 glass-panel flex items-center justify-between border-b border-white/60 z-20 flex-shrink-0 sticky top-0">
+        <div class="flex items-center gap-3">
+          <h1 id="page-title" class="font-display font-bold text-lg md:text-xl text-slate-800 tracking-tight">Dashboard</h1>
+          <span id="page-subtitle-badge" class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-indigo-200/60 hidden sm:inline-block">Live Metrics</span>
+        </div>
+
+        <div class="flex items-center gap-2 md:gap-3">
+          <button onclick="openModal('company')" class="glass-btn-primary px-3 md:px-4 py-1.5 md:py-2 rounded-xl text-xs md:text-sm font-semibold flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add Company</span>
+          </button>
+          
+          <button onclick="openModal('stakeholder')" class="bg-white/80 border border-slate-200 hover:bg-white text-slate-700 px-3 md:px-4 py-1.5 md:py-2 rounded-xl text-xs md:text-sm font-semibold flex items-center gap-1.5 transition-all shadow-sm">
+            <i data-lucide="user-plus" class="w-4 h-4 text-indigo-600"></i>
+            <span>Add Stakeholder</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- SCROLLABLE CONTENT VIEWPORT CONTAINER -->
+      <div class="flex-1 overflow-auto relative p-4 md:p-6" id="main-content-viewport">
+        
+        <!-- PAGE 1: DASHBOARD -->
+        <section id="page-dashboard" class="page-view space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-[10px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider">Target Companies</p>
+                <h3 id="stat-companies-count" class="font-display text-2xl md:text-3xl font-extrabold text-slate-800 mt-1">0</h3>
+                <span class="inline-flex items-center text-[10px] md:text-xs text-emerald-600 font-medium mt-1 gap-1">
+                  <i data-lucide="trending-up" class="w-3 h-3"></i> +12% growth
+                </span>
+              </div>
+              <div class="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="building-2" class="w-5 h-5 md:w-6 md:h-6"></i>
+              </div>
+            </div>
+
+            <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-[10px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider">Key Stakeholders</p>
+                <h3 id="stat-stakeholders-count" class="font-display text-2xl md:text-3xl font-extrabold text-slate-800 mt-1">0</h3>
+                <span class="inline-flex items-center text-[10px] md:text-xs text-emerald-600 font-medium mt-1 gap-1">
+                  <i data-lucide="check-circle-2" class="w-3 h-3"></i> Verified contacts
+                </span>
+              </div>
+              <div class="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                <i data-lucide="users" class="w-5 h-5 md:w-6 md:h-6"></i>
+              </div>
+            </div>
+
+            <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-[10px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider">Active Campaigns</p>
+                <h3 id="stat-campaigns-count" class="font-display text-2xl md:text-3xl font-extrabold text-slate-800 mt-1">4</h3>
+                <span class="inline-flex items-center text-[10px] md:text-xs text-indigo-600 font-medium mt-1 gap-1">
+                  <i data-lucide="send" class="w-3 h-3"></i> Running active
+                </span>
+              </div>
+              <div class="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                <i data-lucide="send" class="w-5 h-5 md:w-6 md:h-6"></i>
+              </div>
+            </div>
+
+            <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-[10px] md:text-xs font-semibold text-slate-500 uppercase tracking-wider">Canvas Nodes</p>
+                <h3 id="stat-canvas-nodes" class="font-display text-2xl md:text-3xl font-extrabold text-slate-800 mt-1">8</h3>
+                <span class="inline-flex items-center text-[10px] md:text-xs text-purple-600 font-medium mt-1 gap-1">
+                  <i data-lucide="workflow" class="w-3 h-3"></i> Workflow active
+                </span>
+              </div>
+              <div class="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <i data-lucide="workflow" class="w-5 h-5 md:w-6 md:h-6"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 glass-card p-5 rounded-2xl space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-base md:text-lg text-slate-800">Target Accounts Context</h3>
+                  <p class="text-xs text-slate-500">Quick glimpse of added target companies</p>
+                </div>
+                <button onclick="navigateTo('companies')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                  View All <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-200/70 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                      <th class="py-2 px-3">Company</th>
+                      <th class="py-2 px-3">Tier</th>
+                      <th class="py-2 px-3">Industry</th>
+                      <th class="py-2 px-3">Stakeholders</th>
+                      <th class="py-2 px-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-company-table-body" class="divide-y divide-slate-100 text-xs md:text-sm">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl flex flex-col justify-between space-y-4">
+              <div>
+                <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-3">
+                  <i data-lucide="workflow" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-800">Visual Outreach Canvas</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Drag companies and stakeholders directly onto an interactive visual graph to map multi-step outreach touchpoints.
+                </p>
+              </div>
+
+              <button onclick="navigateTo('canvas')" class="w-full glass-btn-primary py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 shadow-md">
+                <span>Launch Outreach Canvas</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: COMPANIES -->
+        <section id="page-companies" class="page-view hidden space-y-6">
+          <div class="flex items-center justify-between gap-4">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400"></i>
+              <input type="text" id="search-companies" oninput="renderCompaniesList()" placeholder="Search companies..." class="glass-input w-full pl-10 pr-4 py-2 rounded-xl text-xs md:text-sm text-slate-700">
+            </div>
+            <button onclick="openModal('company')" class="glass-btn-primary px-3 md:px-4 py-2 rounded-xl text-xs md:text-sm font-semibold flex items-center gap-2">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Company</span>
+            </button>
+          </div>
+
+          <div id="companies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          </div>
+        </section>
+
+        <!-- PAGE 3: STAKEHOLDERS -->
+        <section id="page-stakeholders" class="page-view hidden space-y-6">
+          <div class="flex items-center justify-between gap-4">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400"></i>
+              <input type="text" id="search-stakeholders" oninput="renderStakeholdersList()" placeholder="Search stakeholders..." class="glass-input w-full pl-10 pr-4 py-2 rounded-xl text-xs md:text-sm text-slate-700">
+            </div>
+            <button onclick="openModal('stakeholder')" class="glass-btn-primary px-3 md:px-4 py-2 rounded-xl text-xs md:text-sm font-semibold flex items-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Add Stakeholder</span>
+            </button>
+          </div>
+
+          <div id="stakeholders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          </div>
+        </section>
+
+        <!-- PAGE 4: VISUAL OUTREACH CANVAS (HIDABLE / COMPACT / FULLSCREEN RESPONSIVE) -->
+        <section id="page-canvas" class="page-view hidden h-full flex flex-col space-y-3">
+          <!-- Canvas Compact Toolbar -->
+          <div class="glass-panel p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 border border-white/80 sticky top-0 z-20">
+            <div class="flex items-center gap-2 flex-wrap">
+              <button onclick="toggleCanvasSidebar()" id="toggle-palette-btn" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all">
+                <i data-lucide="panel-left-close" id="toggle-palette-icon" class="w-4 h-4 text-indigo-600"></i>
+                <span id="toggle-palette-text">Hide Palette</span>
+              </button>
+              
+              <div class="h-4 w-px bg-slate-300 mx-1 hidden sm:block"></div>
+
+              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider hidden sm:inline-block">Add Steps:</span>
+              <button onclick="addNodeToCanvas('email')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors">
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-indigo-600"></i> Email
+              </button>
+              <button onclick="addNodeToCanvas('linkedin')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5 text-sky-600"></i> LinkedIn
+              </button>
+              <button onclick="addNodeToCanvas('wait')" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-600"></i> Delay
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="clearCanvas()" class="text-slate-500 hover:text-rose-600 text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-rose-50 transition-colors">
+                Clear
+              </button>
+              <button onclick="saveCanvasState()" class="glass-btn-primary px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i> Save
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas Workspace & Hidable Side Palette -->
+          <div class="flex-1 flex gap-4 min-h-[480px] relative overflow-hidden">
+            <!-- Hidable / Collapsible Palette Drawer -->
+            <div id="canvas-sidebar-panel" class="collapsible-panel w-64 glass-panel p-3 rounded-xl flex flex-col space-y-3 border border-white/70 overflow-y-auto z-10 flex-shrink-0">
+              <div class="flex items-center justify-between">
+                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500">Drag to Canvas</h4>
+              </div>
+              
+              <div class="space-y-3">
+                <p class="text-xs font-semibold text-slate-700">Companies</p>
+                <div id="palette-companies" class="space-y-1.5"></div>
+
+                <p class="text-xs font-semibold text-slate-700 pt-1">Stakeholders</p>
+                <div id="palette-stakeholders" class="space-y-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Interactive Canvas Area -->
+            <div id="canvas-area" class="flex-1 glass-card rounded-xl canvas-bg relative border border-indigo-100 overflow-hidden" ondragover="event.preventDefault()" ondrop="handleCanvasDrop(event)">
+              <svg id="connector-svg" class="absolute inset-0 w-full h-full z-0">
+                <defs>
+                  <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#6366f1" />
+                    <stop offset="100%" stop-color="#06b6d4" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <div id="canvas-nodes-container" class="absolute inset-0 z-10"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: OUTREACH TEMPLATES -->
+        <section id="page-templates" class="page-view hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass-card p-5 rounded-2xl space-y-4">
+              <h3 class="font-display font-bold text-base md:text-lg text-slate-800">Sequence Templates</h3>
+              <div class="space-y-2.5">
+                <div class="p-3 bg-indigo-50/80 rounded-xl border border-indigo-200 cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-indigo-700">Cold Email #1</span>
+                    <span class="text-[10px] bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded-full">Initial</span>
+                  </div>
+                  <p class="text-xs font-semibold text-slate-800 mt-1">Value Proposition Pitch</p>
+                </div>
+
+                <div class="p-3 bg-white/60 rounded-xl border border-slate-200 cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-700">LinkedIn Connect</span>
+                    <span class="text-[10px] bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">LinkedIn</span>
+                  </div>
+                  <p class="text-xs font-semibold text-slate-800 mt-1">Mutual Connection Note</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 glass-card p-5 rounded-2xl space-y-4">
+              <h3 class="font-display font-bold text-base md:text-lg text-slate-800">Edit Template Content</h3>
+              
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Subject Line</label>
+                  <input type="text" value="Quick question regarding {{Company}}'s growth" class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm text-slate-800">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Message Body</label>
+                  <textarea rows="5" class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm text-slate-800 leading-relaxed">Hi {{FirstName}},
+
+I noticed {{Company}}'s recent expansion into new markets. Our visual CRM helps teams streamline stakeholder engagement and close deals faster.
+
+Would you be open to a brief 10-minute chat next Tuesday?</textarea>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                  <span class="text-[11px] text-slate-400">Tokens: <code class="bg-slate-100 text-slate-700 px-1 rounded">{{FirstName}}</code>, <code class="bg-slate-100 text-slate-700 px-1 rounded">{{Company}}</code></span>
+                  <button onclick="alert('Template saved successfully!')" class="glass-btn-primary px-4 py-2 rounded-xl text-xs md:text-sm font-semibold">
+                    Save Changes
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALS (COMPANY & STAKEHOLDER) -->
+  <div id="modal-company" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-slate-900/40 backdrop-blur-md p-4">
+    <div class="glass-panel w-full max-w-lg p-6 rounded-3xl space-y-4 shadow-2xl border border-white">
+      <div class="flex items-center justify-between border-b border-slate-200/60 pb-2">
+        <h3 id="modal-company-title" class="font-display font-bold text-lg text-slate-800">Add Target Company</h3>
+        <button onclick="closeModal('company')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-company" onsubmit="saveCompany(event)" class="space-y-3">
+        <input type="hidden" id="company-id">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Company Name *</label>
+          <input type="text" id="company-name" required class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Industry</label>
+            <input type="text" id="company-industry" class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Account Tier</label>
+            <select id="company-tier" class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm">
+              <option value="Tier 1">Tier 1 (High)</option>
+              <option value="Tier 2">Tier 2 (Medium)</option>
+              <option value="Tier 3">Tier 3 (Standard)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Website URL</label>
+          <input type="url" id="company-website" class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Context & Notes</label>
+          <textarea id="company-context" rows="2" class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('company')" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600">Cancel</button>
+          <button type="submit" class="glass-btn-primary px-4 py-1.5 rounded-xl text-xs font-semibold">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-stakeholder" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-slate-900/40 backdrop-blur-md p-4">
+    <div class="glass-panel w-full max-w-lg p-6 rounded-3xl space-y-4 shadow-2xl border border-white">
+      <div class="flex items-center justify-between border-b border-slate-200/60 pb-2">
+        <h3 id="modal-stakeholder-title" class="font-display font-bold text-lg text-slate-800">Add Stakeholder</h3>
+        <button onclick="closeModal('stakeholder')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-stakeholder" onsubmit="saveStakeholder(event)" class="space-y-3">
+        <input type="hidden" id="stakeholder-id">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Associated Company *</label>
+          <select id="stakeholder-company-id" required class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm"></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name *</label>
+            <input type="text" id="stakeholder-name" required class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Role / Position</label>
+            <input type="text" id="stakeholder-role" class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Email *</label>
+            <input type="email" id="stakeholder-email" required class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">LinkedIn URL</label>
+            <input type="url" id="stakeholder-linkedin" class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Notes & Persona</label>
+          <textarea id="stakeholder-notes" rows="2" class="glass-input w-full px-3 py-2 rounded-xl text-xs md:text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('stakeholder')" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600">Cancel</button>
+          <button type="submit" class="glass-btn-primary px-4 py-1.5 rounded-xl text-xs font-semibold">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT LOGIC -->
+  <script>
+    const defaultCompanies = [
+      { id: 'comp-1', name: 'Apex Digital Soft', industry: 'B2B Enterprise SaaS', tier: 'Tier 1', website: 'https://apexdigital.io', context: 'Series B startup looking for CRM & sales automation tools.' },
+      { id: 'comp-2', name: 'Vortex Quantum Labs', industry: 'DeepTech & AI', tier: 'Tier 1', website: 'https://vortexqlabs.ai', context: 'Machine learning infrastructure. Tech-savvy buyers.' },
+      { id: 'comp-3', name: 'Lumina Cloud Logistics', industry: 'Supply Chain Tech', tier: 'Tier 2', website: 'https://luminacloud.com', context: 'Migrating legacy CRM to agile pipeline management.' }
+    ];
+
+    const defaultStakeholders = [
+      { id: 'stk-1', companyId: 'comp-1', name: 'Elena Rostova', role: 'CRO', email: 'elena.r@apexdigital.io', linkedin: 'https://linkedin.com/in/elena-rostova', notes: 'Primary decision maker.' },
+      { id: 'stk-2', companyId: 'comp-1', name: 'Marcus Vance', role: 'Head of Sales', email: 'm.vance@apexdigital.io', linkedin: 'https://linkedin.com/in/marcus-vance', notes: 'Evaluates workflow software.' },
+      { id: 'stk-3', companyId: 'comp-2', name: 'Dr. Aris Thorne', role: 'VP Product', email: 'athorne@vortexqlabs.ai', linkedin: 'https://linkedin.com/in/aris-thorne', notes: 'Prefers LinkedIn intro first.' }
+    ];
+
+    const defaultCanvasNodes = [
+      { id: 'node-c1', type: 'company', refId: 'comp-1', x: 40, y: 60 },
+      { id: 'node-s1', type: 'stakeholder', refId: 'stk-1', x: 280, y: 60 },
+      { id: 'node-a1', type: 'linkedin', title: 'LinkedIn Connect', detail: 'Soft Intro Note', x: 520, y: 60 },
+      { id: 'node-a2', type: 'wait', title: 'Wait 3 Days', detail: 'Sequence Pause', x: 520, y: 190 },
+      { id: 'node-a3', type: 'email', title: 'Email #1: Cold Pitch', detail: 'Case Study Pitch', x: 280, y: 190 }
+    ];
+
+    const defaultConnections = [
+      { from: 'node-c1', to: 'node-s1' },
+      { from: 'node-s1', to: 'node-a1' },
+      { from: 'node-a1', to: 'node-a2' },
+      { from: 'node-a2', to: 'node-a3' }
+    ];
+
+    let state = {
+      companies: JSON.parse(localStorage.getItem('aura_crm_companies')) || defaultCompanies,
+      stakeholders: JSON.parse(localStorage.getItem('aura_crm_stakeholders')) || defaultStakeholders,
+      canvasNodes: JSON.parse(localStorage.getItem('aura_crm_canvas_nodes')) || defaultCanvasNodes,
+      connections: JSON.parse(localStorage.getItem('aura_crm_canvas_connections')) || defaultConnections,
+      activePage: 'dashboard',
+      paletteCollapsed: false
+    };
+
+    function saveState() {
+      localStorage.setItem('aura_crm_companies', JSON.stringify(state.companies));
+      localStorage.setItem('aura_crm_stakeholders', JSON.stringify(state.stakeholders));
+      localStorage.setItem('aura_crm_canvas_nodes', JSON.stringify(state.canvasNodes));
+      localStorage.setItem('aura_crm_canvas_connections', JSON.stringify(state.connections));
+    }
+
+    function toggleCanvasSidebar() {
+      state.paletteCollapsed = !state.paletteCollapsed;
+      const panel = document.getElementById('canvas-sidebar-panel');
+      const icon = document.getElementById('toggle-palette-icon');
+      const text = document.getElementById('toggle-palette-text');
+
+      if (state.paletteCollapsed) {
+        panel.classList.add('panel-collapsed');
+        text.textContent = 'Show Palette';
+        icon.setAttribute('data-lucide', 'panel-left-open');
+      } else {
+        panel.classList.remove('panel-collapsed');
+        text.textContent = 'Hide Palette';
+        icon.setAttribute('data-lucide', 'panel-left-close');
+      }
+      lucide.createIcons();
+    }
+
+    function navigateTo(pageId) {
+      state.activePage = pageId;
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const activeEl = document.getElementById(`page-${pageId}`);
+      if (activeEl) activeEl.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'active-glow');
+        btn.classList.add('text-slate-500');
+      });
+
+      const activeNavBtn = document.getElementById(`nav-${pageId}`);
+      if (activeNavBtn) {
+        activeNavBtn.classList.remove('text-slate-500');
+        activeNavBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'active-glow');
+      }
+
+      if (pageId === 'dashboard') renderDashboard();
+      if (pageId === 'companies') renderCompaniesList();
+      if (pageId === 'stakeholders') renderStakeholdersList();
+      if (pageId === 'canvas') renderCanvas();
+      
+      setTimeout(() => lucide.createIcons(), 50);
+    }
+
+    function renderDashboard() {
+      document.getElementById('stat-companies-count').textContent = state.companies.length;
+      document.getElementById('stat-stakeholders-count').textContent = state.stakeholders.length;
+
+      const tbody = document.getElementById('dashboard-company-table-body');
+      tbody.innerHTML = '';
+
+      state.companies.slice(0, 5).forEach(comp => {
+        const compStakeholders = state.stakeholders.filter(s => s.companyId === comp.id);
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/60 transition-colors';
+        tr.innerHTML = `
+          <td class="py-2.5 px-3">
+            <div class="font-semibold text-slate-800">${comp.name}</div>
+            <div class="text-[10px] text-slate-400">${comp.website || 'No website'}</div>
+          </td>
+          <td class="py-2.5 px-3">
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${comp.tier === 'Tier 1' ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-700'}">
+              ${comp.tier}
+            </span>
+          </td>
+          <td class="py-2.5 px-3 text-slate-600 font-medium">${comp.industry || 'N/A'}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-700">${compStakeholders.length}</td>
+          <td class="py-2.5 px-3 text-right">
+            <button onclick="navigateTo('companies')" class="text-indigo-600 hover:text-indigo-800 font-semibold">
+              Context &rarr;
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderCompaniesList() {
+      const grid = document.getElementById('companies-grid');
+      grid.innerHTML = '';
+      const query = (document.getElementById('search-companies')?.value || '').toLowerCase();
+      const filtered = state.companies.filter(c => c.name.toLowerCase().includes(query) || c.industry.toLowerCase().includes(query));
+
+      filtered.forEach(comp => {
+        const stkCount = state.stakeholders.filter(s => s.companyId === comp.id).length;
+        const card = document.createElement('div');
+        card.className = 'glass-card p-5 rounded-2xl flex flex-col justify-between space-y-3';
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-[9px] uppercase font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">${comp.tier}</span>
+                <h3 class="font-display font-bold text-base text-slate-800 mt-1">${comp.name}</h3>
+                <p class="text-xs text-slate-500">${comp.industry}</p>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="editCompany('${comp.id}')" class="p-1 text-slate-400 hover:text-indigo-600"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                <button onclick="deleteCompany('${comp.id}')" class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 bg-indigo-50/50 p-2.5 rounded-xl border border-indigo-100/60">${comp.context || 'No context'}</p>
+          </div>
+          <div class="border-t border-slate-200/60 pt-2 flex items-center justify-between text-xs">
+            <span class="text-slate-600 font-semibold">${stkCount} Stakeholder(s)</span>
+            ${comp.website ? `<a href="${comp.website}" target="_blank" class="text-indigo-600 hover:underline">Website</a>` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function editCompany(id) {
+      const comp = state.companies.find(c => c.id === id);
+      if (!comp) return;
+      document.getElementById('company-id').value = comp.id;
+      document.getElementById('company-name').value = comp.name;
+      document.getElementById('company-industry').value = comp.industry;
+      document.getElementById('company-tier').value = comp.tier;
+      document.getElementById('company-website').value = comp.website;
+      document.getElementById('company-context').value = comp.context;
+      openModal('company');
+    }
+
+    function saveCompany(e) {
+      e.preventDefault();
+      const id = document.getElementById('company-id').value || `comp-${Date.now()}`;
+      const name = document.getElementById('company-name').value;
+      const industry = document.getElementById('company-industry').value;
+      const tier = document.getElementById('company-tier').value;
+      const website = document.getElementById('company-website').value;
+      const context = document.getElementById('company-context').value;
+
+      const idx = state.companies.findIndex(c => c.id === id);
+      if (idx > -1) state.companies[idx] = { id, name, industry, tier, website, context };
+      else state.companies.push({ id, name, industry, tier, website, context });
+
+      saveState();
+      closeModal('company');
+      renderCompaniesList();
+    }
+
+    function deleteCompany(id) {
+      if (!confirm('Delete company?')) return;
+      state.companies = state.companies.filter(c => c.id !== id);
+      state.stakeholders = state.stakeholders.filter(s => s.companyId !== id);
+      saveState();
+      renderCompaniesList();
+    }
+
+    function renderStakeholdersList() {
+      const grid = document.getElementById('stakeholders-grid');
+      grid.innerHTML = '';
+      const query = (document.getElementById('search-stakeholders')?.value || '').toLowerCase();
+      const filtered = state.stakeholders.filter(s => s.name.toLowerCase().includes(query) || s.email.toLowerCase().includes(query));
+
+      filtered.forEach(stk => {
+        const comp = state.companies.find(c => c.id === stk.companyId);
+        const card = document.createElement('div');
+        card.className = 'glass-card p-5 rounded-2xl flex flex-col justify-between space-y-3';
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">${comp ? comp.name : 'Unassigned'}</span>
+                <h3 class="font-display font-bold text-base text-slate-800 mt-1">${stk.name}</h3>
+                <p class="text-xs text-indigo-600 font-medium">${stk.role}</p>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="editStakeholder('${stk.id}')" class="p-1 text-slate-400 hover:text-indigo-600"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                <button onclick="deleteStakeholder('${stk.id}')" class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="text-xs text-slate-600">
+              <a href="mailto:${stk.email}" class="hover:underline">${stk.email}</a>
+            </div>
+            <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200/60">${stk.notes || 'No notes'}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function editStakeholder(id) {
+      const stk = state.stakeholders.find(s => s.id === id);
+      if (!stk) return;
+      populateCompanySelect();
+      document.getElementById('stakeholder-id').value = stk.id;
+      document.getElementById('stakeholder-company-id').value = stk.companyId;
+      document.getElementById('stakeholder-name').value = stk.name;
+      document.getElementById('stakeholder-role').value = stk.role;
+      document.getElementById('stakeholder-email').value = stk.email;
+      document.getElementById('stakeholder-linkedin').value = stk.linkedin;
+      document.getElementById('stakeholder-notes').value = stk.notes;
+      openModal('stakeholder');
+    }
+
+    function saveStakeholder(e) {
+      e.preventDefault();
+      const id = document.getElementById('stakeholder-id').value || `stk-${Date.now()}`;
+      const companyId = document.getElementById('stakeholder-company-id').value;
+      const name = document.getElementById('stakeholder-name').value;
+      const role = document.getElementById('stakeholder-role').value;
+      const email = document.getElementById('stakeholder-email').value;
+      const linkedin = document.getElementById('stakeholder-linkedin').value;
+      const notes = document.getElementById('stakeholder-notes').value;
+
+      const idx = state.stakeholders.findIndex(s => s.id === id);
+      if (idx > -1) state.stakeholders[idx] = { id, companyId, name, role, email, linkedin, notes };
+      else state.stakeholders.push({ id, companyId, name, role, email, linkedin, notes });
+
+      saveState();
+      closeModal('stakeholder');
+      renderStakeholdersList();
+    }
+
+    function deleteStakeholder(id) {
+      if (!confirm('Remove stakeholder?')) return;
+      state.stakeholders = state.stakeholders.filter(s => s.id !== id);
+      saveState();
+      renderStakeholdersList();
+    }
+
+    function populateCompanySelect() {
+      const select = document.getElementById('stakeholder-company-id');
+      select.innerHTML = '';
+      state.companies.forEach(comp => {
+        const opt = document.createElement('option');
+        opt.value = comp.id;
+        opt.textContent = `${comp.name}`;
+        select.appendChild(opt);
+      });
+    }
+
+    function openModal(type) {
+      if (type === 'stakeholder') populateCompanySelect();
+      document.getElementById(`modal-${type}`)?.classList.remove('hidden');
+    }
+
+    function closeModal(type) {
+      document.getElementById(`modal-${type}`)?.classList.add('hidden');
+      document.getElementById(`form-${type}`)?.reset();
+      const idEl = document.getElementById(`${type}-id`);
+      if (idEl) idEl.value = '';
+    }
+
+    // CANVAS GRAPH RENDERER & DRAG
+    function renderCanvas() {
+      const paletteComp = document.getElementById('palette-companies');
+      paletteComp.innerHTML = '';
+      state.companies.forEach(comp => {
+        const div = document.createElement('div');
+        div.className = 'glass-card p-2.5 rounded-lg cursor-grab hover:bg-white text-xs font-semibold text-slate-800 flex items-center justify-between shadow-sm';
+        div.draggable = true;
+        div.ondragstart = (e) => e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'company', refId: comp.id }));
+        div.innerHTML = `<span>${comp.name}</span><span class="text-[9px] bg-indigo-100 text-indigo-700 px-1 rounded">${comp.tier}</span>`;
+        paletteComp.appendChild(div);
+      });
+
+      const paletteStk = document.getElementById('palette-stakeholders');
+      paletteStk.innerHTML = '';
+      state.stakeholders.forEach(stk => {
+        const div = document.createElement('div');
+        div.className = 'glass-card p-2.5 rounded-lg cursor-grab hover:bg-white text-xs font-semibold text-slate-800 shadow-sm';
+        div.draggable = true;
+        div.ondragstart = (e) => e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'stakeholder', refId: stk.id }));
+        div.innerHTML = `<div>${stk.name}</div><div class="text-[9px] text-slate-400 font-normal">${stk.role}</div>`;
+        paletteStk.appendChild(div);
+      });
+
+      const nodesContainer = document.getElementById('canvas-nodes-container');
+      nodesContainer.innerHTML = '';
+
+      state.canvasNodes.forEach(node => {
+        const nodeEl = document.createElement('div');
+        nodeEl.id = node.id;
+        nodeEl.className = 'canvas-node absolute glass-card p-3 rounded-xl shadow-md border border-white flex flex-col gap-1 min-w-[170px] z-20';
+        nodeEl.style.left = `${node.x}px`;
+        nodeEl.style.top = `${node.y}px`;
+
+        let content = '';
+        if (node.type === 'company') {
+          const comp = state.companies.find(c => c.id === node.refId) || { name: 'Company' };
+          content = `
+            <div class="flex items-center justify-between border-b border-slate-100 pb-1">
+              <span class="text-[9px] font-bold uppercase bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded">Company</span>
+              <button onclick="deleteCanvasNode('${node.id}')" class="text-slate-300 hover:text-rose-600"><i data-lucide="x" class="w-3 h-3"></i></button>
+            </div>
+            <div class="font-bold text-xs text-slate-800 mt-0.5">${comp.name}</div>
+          `;
+        } else if (node.type === 'stakeholder') {
+          const stk = state.stakeholders.find(s => s.id === node.refId) || { name: 'Stakeholder' };
+          content = `
+            <div class="flex items-center justify-between border-b border-slate-100 pb-1">
+              <span class="text-[9px] font-bold uppercase bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">Stakeholder</span>
+              <button onclick="deleteCanvasNode('${node.id}')" class="text-slate-300 hover:text-rose-600"><i data-lucide="x" class="w-3 h-3"></i></button>
+            </div>
+            <div class="font-bold text-xs text-slate-800 mt-0.5">${stk.name}</div>
+          `;
+        } else if (node.type === 'email') {
+          content = `
+            <div class="flex items-center justify-between border-b border-slate-100 pb-1">
+              <span class="text-[9px] font-bold uppercase bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded flex items-center gap-1"><i data-lucide="mail" class="w-3 h-3"></i> Email</span>
+              <button onclick="deleteCanvasNode('${node.id}')" class="text-slate-300 hover:text-rose-600"><i data-lucide="x" class="w-3 h-3"></i></button>
+            </div>
+            <div class="font-semibold text-xs text-slate-800 mt-0.5">${node.title || 'Email Step'}</div>
+          `;
+        } else if (node.type === 'linkedin') {
+          content = `
+            <div class="flex items-center justify-between border-b border-slate-100 pb-1">
+              <span class="text-[9px] font-bold uppercase bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded flex items-center gap-1"><i data-lucide="linkedin" class="w-3 h-3"></i> LinkedIn</span>
+              <button onclick="deleteCanvasNode('${node.id}')" class="text-slate-300 hover:text-rose-600"><i data-lucide="x" class="w-3 h-3"></i></button>
+            </div>
+            <div class="font-semibold text-xs text-slate-800 mt-0.5">${node.title || 'LinkedIn Step'}</div>
+          `;
+        } else if (node.type === 'wait') {
+          content = `
+            <div class="flex items-center justify-between border-b border-slate-100 pb-1">
+              <span class="text-[9px] font-bold uppercase bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> Wait</span>
+              <button onclick="deleteCanvasNode('${node.id}')" class="text-slate-300 hover:text-rose-600"><i data-lucide="x" class="w-3 h-3"></i></button>
+            </div>
+            <div class="font-semibold text-xs text-slate-800 mt-0.5">${node.title || 'Wait Step'}</div>
+          `;
+        }
+
+        nodeEl.innerHTML = content;
+        makeNodeDraggable(nodeEl, node);
+        nodesContainer.appendChild(nodeEl);
+      });
+
+      renderSVGConnectors();
+      lucide.createIcons();
+    }
+
+    function makeNodeDraggable(element, nodeObj) {
+      let isDragging = false;
+      let startX, startY;
+
+      element.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button')) return;
+        isDragging = true;
+        startX = e.clientX - nodeObj.x;
+        startY = e.clientY - nodeObj.y;
+        element.style.zIndex = '30';
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        nodeObj.x = e.clientX - startX;
+        nodeObj.y = e.clientY - startY;
+
+        element.style.left = `${nodeObj.x}px`;
+        element.style.top = `${nodeObj.y}px`;
+
+        renderSVGConnectors();
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          element.style.zIndex = '20';
+          saveState();
+        }
+      });
+    }
+
+    function renderSVGConnectors() {
+      const svg = document.getElementById('connector-svg');
+      if (!svg) return;
+      svg.querySelectorAll('path').forEach(p => p.remove());
+
+      state.connections.forEach(conn => {
+        const fromNode = state.canvasNodes.find(n => n.id === conn.from);
+        const toNode = state.canvasNodes.find(n => n.id === conn.to);
+
+        if (fromNode && toNode) {
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          const x1 = fromNode.x + 85;
+          const y1 = fromNode.y + 30;
+          const x2 = toNode.x + 85;
+          const y2 = toNode.y + 30;
+          const dx = Math.abs(x2 - x1) * 0.5;
+
+          path.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+          path.setAttribute('stroke', 'url(#line-gradient)');
+          path.setAttribute('stroke-width', '3');
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke-dasharray', '5 3');
+          path.setAttribute('class', 'active-glow');
+          svg.appendChild(path);
+        }
+      });
+    }
+
+    function handleCanvasDrop(e) {
+      e.preventDefault();
+      const canvasRect = document.getElementById('canvas-area').getBoundingClientRect();
+      const x = e.clientX - canvasRect.left - 80;
+      const y = e.clientY - canvasRect.top - 25;
+
+      try {
+        const rawData = e.dataTransfer.getData('text/plain');
+        if (!rawData) return;
+        const data = JSON.parse(rawData);
+
+        const newNodeId = `node-${Date.now()}`;
+        state.canvasNodes.push({ id: newNodeId, type: data.type, refId: data.refId, x: Math.max(10, x), y: Math.max(10, y) });
+
+        if (state.canvasNodes.length > 1) {
+          const prevNode = state.canvasNodes[state.canvasNodes.length - 2];
+          state.connections.push({ from: prevNode.id, to: newNodeId });
+        }
+
+        saveState();
+        renderCanvas();
+      } catch (err) { console.error(err); }
+    }
+
+    function addNodeToCanvas(type) {
+      const newNodeId = `node-${Date.now()}`;
+      let title = 'Outreach Step';
+
+      if (type === 'email') title = 'Cold Email #1';
+      if (type === 'linkedin') title = 'LinkedIn Connect';
+      if (type === 'wait') title = 'Wait 2 Days';
+
+      const lastNode = state.canvasNodes[state.canvasNodes.length - 1];
+      const x = lastNode ? lastNode.x + 190 : 40;
+      const y = lastNode ? lastNode.y : 60;
+
+      const newNode = { id: newNodeId, type: type, title: title, x: x > 800 ? 40 : x, y: x > 800 ? y + 120 : y };
+      state.canvasNodes.push(newNode);
+
+      if (lastNode) state.connections.push({ from: lastNode.id, to: newNodeId });
+
+      saveState();
+      renderCanvas();
+    }
+
+    function deleteCanvasNode(nodeId) {
+      state.canvasNodes = state.canvasNodes.filter(n => n.id !== nodeId);
+      state.connections = state.connections.filter(c => c.from !== nodeId && c.to !== nodeId);
+      saveState();
+      renderCanvas();
+    }
+
+    function clearCanvas() {
+      if (!confirm('Clear canvas strategy?')) return;
+      state.canvasNodes = [];
+      state.connections = [];
+      saveState();
+      renderCanvas();
+    }
+
+    function saveCanvasState() {
+      saveState();
+      alert('Strategy saved!');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => navigateTo('dashboard'));
+  </script>
+</body>
+</html>
